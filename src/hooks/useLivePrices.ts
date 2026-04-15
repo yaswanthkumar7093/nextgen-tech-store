@@ -21,8 +21,17 @@ export function useLivePrices() {
   }, []);
 
   useEffect(() => {
-    // Connect to local Node.js backend
-    const socket = io('http://localhost:3001');
+    // Connect directly to backend port 3001, bypassing flaky Vite proxies
+    const hostname = window.location.hostname;
+    const protocol = window.location.protocol;
+    // For local network / localhost, hit 3001 directly
+    const backendUrl = (hostname === 'localhost' || hostname.startsWith('192.168.'))
+      ? `http://${hostname}:3001` 
+      : `${protocol}//${hostname}`; // Fallback for tunnels if they handle port 80 mapping
+      
+    const socket = io(backendUrl, {
+      transports: ['websocket', 'polling'], // Prioritize websocket to avoid polling connection drops
+    });
 
     socket.on('connect', () => {
       console.log('Connected to live rates server');
@@ -52,5 +61,5 @@ export function useLivePrices() {
     };
   }, [addNotification]);
 
-  return { products, notifications };
+  return { products, notifications, setNotifications, addNotification };
 }

@@ -1,14 +1,12 @@
 import { ArrowDownIcon, ArrowUpIcon, Bell } from 'lucide-react';
 import type { PriceUpdateNotification, Product } from '../types';
-import type { CartItemData } from './Cart';
 
 interface NotificationManagerProps {
   notifications: PriceUpdateNotification[];
-  cartItems: CartItemData[];
   products: Product[];
 }
 
-export function NotificationManager({ notifications, cartItems, products }: NotificationManagerProps) {
+export function NotificationManager({ notifications, products }: NotificationManagerProps) {
   if (notifications.length === 0) return null;
 
   return (

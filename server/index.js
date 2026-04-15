@@ -4,7 +4,17 @@ const http = require('http');
 const cors = require('cors');
 
 const app = express();
+const path = require('path');
+
 app.use(cors());
+
+// Serve optimized production frontend
+app.use(express.static(path.join(__dirname, '../dist')));
+
+// Fallback for React Router (if needed)
+app.get(/(.*)/, (req, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'));
+});
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -194,14 +204,16 @@ io.on('connection', (socket) => {
 setInterval(() => {
   if (io.engine.clientsCount === 0) return; // Don't compute if no one is connected
 
-  const numUpdates = Math.floor(Math.random() * 2) + 1;
+  // Medium frequency and volume
+  const numUpdates = Math.floor(Math.random() * 3) + 2; 
   const updates = [];
 
   for (let i = 0; i < numUpdates; i++) {
     const productIndex = Math.floor(Math.random() * products.length);
     const product = products[productIndex];
     
-    const variation = (Math.random() * 0.3) - 0.15;
+    // Accurate micro-volatility
+    const variation = (Math.random() * 0.1) - 0.05; 
     let newPrice = product.basePrice + (product.basePrice * variation);
     newPrice = Math.round(newPrice * 100) / 100;
     
@@ -222,7 +234,7 @@ setInterval(() => {
   if (updates.length > 0) {
     io.emit('price_updates', { updates, products });
   }
-}, 4500);
+}, 2500);
 
 const PORT = 3001;
 server.listen(PORT, () => {

@@ -131,14 +131,30 @@ h1.title {
   transition: color 0.3s ease;
 }
 
+.price.price-up {
+  color: hsl(var(--danger));
+}
+
+.price.price-down {
+  color: hsl(var(--accent));
+}
+
 .price.updated {
   animation: pulse-price 1.5s ease-out;
 }
 
 @keyframes pulse-price {
-  0% { color: hsl(var(--accent)); transform: scale(1.1); }
-  50% { color: hsl(var(--accent)); }
-  100% { color: hsl(var(--primary)); transform: scale(1); }
+  0% { transform: scale(1.1); filter: brightness(1.2); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.cart-item-price.price-up {
+  color: hsl(var(--danger));
+}
+
+.cart-item-price.price-down {
+  color: hsl(var(--accent));
 }
 
 .button {
@@ -315,10 +331,68 @@ h1.title {
   color: hsl(var(--muted));
 }
 
-.price-change-up { color: hsl(var(--accent)); font-weight: 600; }
-.price-change-down { color: hsl(var(--danger)); font-weight: 600; }
+.price-change-up { color: hsl(var(--danger)); font-weight: 600; }
+.price-change-down { color: hsl(var(--accent)); font-weight: 600; }
 
 @keyframes slide-in {
   from { transform: translateX(120%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  width: 90%;
+  max-width: 400px;
+  animation: slideIn 0.2s ease-out;
+}
+
+/* Search */
+.search-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.2s;
+}
+
+.search-container:focus-within {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 2px rgba(120, 110, 255, 0.2);
+}
+
+.search-icon {
+  color: hsl(var(--muted));
+  margin-right: 0.5rem;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: white;
+  width: 100%;
+  outline: none;
+  font-size: 1rem;
+}
+
+.search-input::placeholder {
+  color: hsl(var(--muted));
 }
